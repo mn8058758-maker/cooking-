@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+      border: 2px dashed #333;
+      padding: 10px;
+      background: #f1faee;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #06d6a0;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍳 Game Nấu Ăn</h1>
+  <p>Chọn nguyên liệu để nấu món ăn!</p>
+
+  <div class="ingredients">
+    <div class="item" onclick="addIngredient('trứng')">🥚 Trứng</div>
+    <div class="item" onclick="addIngredient('cơm')">🍚 Cơm</div>
+    <div class="item" onclick="addIngredient('cà chua')">🍅 Cà chua</div>
+    <div class="item" onclick="addIngredient('thịt')">🍖 Thịt</div>
+  </div>
+
+  <h3>Nồi của bạn:</h3>
+  <div class="pot" id="pot"></div>
+
+  <button onclick="cook()">Nấu!</button>
+
+  <div id="result"></div>
+
+  <script>
+    let pot = [];
+
+    function addIngredient(item) {
+      pot.push(item);
+      document.getElementById('pot').innerText = pot.join(', ');
+    }
+
+    function cook() {
+      let result = '';
+      let sorted = pot.slice().sort().join('-');
+
+      if (sorted === 'cơm-trứng') {
+        result = '🍳 Bạn đã nấu: Cơm chiên trứng!';
+      } else if (sorted === 'cà chua-thịt') {
+        result = '🍲 Bạn đã nấu: Canh cà chua thịt!';
+      } else {
+        result = '😅 Món ăn thất bại!';
+      }
+
+      document.getElementById('result').innerText = result;
+      pot = [];
+      document.getElementById('pot').innerText = '';
+    }
+  </script>
+</body>
+</html>
